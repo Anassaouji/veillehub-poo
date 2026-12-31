@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 require_once 'config/database.php';
-$pdo = (new Database())->connector();
+$db = new Database();
+$pdo = $db->connector();
 $apprenants = $pdo->query('SELECT count(*) from apprenants')->fetchColumn();
 $sujets = $pdo->query('SELECT count(*) from sujets')->fetchColumn();
 $presentations = $pdo->query('SELECT count(*) from presentations')->fetchColumn();
